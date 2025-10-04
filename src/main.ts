@@ -1,8 +1,6 @@
 import * as ex from "excalibur";
-import { Bird } from "./bird";
-import { Ground } from "./ground";
-import { Pipe } from "./pipe";
 import { Level } from "./level";
+import { Resources } from "./resources";
 
 const game = new ex.Engine({
   width: 400,
@@ -14,6 +12,7 @@ const game = new ex.Engine({
   scenes: { Level: Level },
 });
 
-game.start().then(() => {
+const loader = new ex.Loader(Object.values(Resources));
+game.start(loader).then(() => {
   game.goToScene("Level");
 });
